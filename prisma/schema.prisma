@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model PackageDownload {
+  id        String   @id @default(cuid())
+  fullName  String
+  email     String
+  phone     String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("package_downloads")
+}
+
+model ContactEnquiry {
+  id        String    @id @default(cuid())
+  fullName  String
+  email     String
+  phone     String
+  service   String
+  eventDate DateTime?
+  message   String
+  createdAt DateTime  @default(now())
+
+  @@index([createdAt])
+  @@map("contact_enquiries")
+}
